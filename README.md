@@ -108,7 +108,7 @@ Open `http://localhost:8080`. The backend is available at `http://localhost:8001
 
 Detailed setup instructions are in [DOCKER_SETUP_GUIDE.md](DOCKER_SETUP_GUIDE.md). Cloud deployment instructions and the current deployment status are in [CLOUD_DEPLOYMENT_GUIDE.md](CLOUD_DEPLOYMENT_GUIDE.md) and [DEPLOYMENT_REPORT.md](DEPLOYMENT_REPORT.md).
 
-**Public deployment:** No public HTTPS deployment is available. GitHub authentication is verified through Git Credential Manager for `Sairock1432`; the target repository `Sairock1432/mobiprice-ai` exists and is empty. The Render dashboard is not authenticated, so no cloud service has been created. The upstream repository has no published license metadata. The user reports written permission/licensing for code, dataset, and model; the documents were not independently reviewed.
+**Public deployment:** The application source has been pushed to [Sairock1432/mobiprice-ai](https://github.com/Sairock1432/mobiprice-ai) at commit `c98263d`. No public HTTPS deployment is available because the Render dashboard remains unauthenticated in the deployment browser; cloud build and live verification have not started. The upstream repository has no published license metadata. The user reports written permission/licensing for code, dataset, and model; the documents were not independently reviewed.
 
 ## API Endpoints
 

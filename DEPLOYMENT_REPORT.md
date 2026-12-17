@@ -1,23 +1,24 @@
 # MobiPrice AI Deployment Report
 
 **Version:** 1.1.0
-**Status as of 2026-12-17:** GitHub authentication is verified and the authorized target repository exists; initial publication is pending. Render dashboard access remains unauthenticated.
+**Status as of 2026-12-17:** Deployment-ready project files are committed and pushed to `Sairock1432/mobiprice-ai`. Render dashboard access remains unauthenticated in the deployment browser; no cloud build or service has been created.
 
 ## Final cloud deployment status
 
-- GitHub account authorization: **verified**. Git Credential Manager lists `Sairock1432`; `deployment` can read the empty public target `https://github.com/Sairock1432/mobiprice-ai`.
-- Requested repository: publicly readable and owned by `Sairock1432`; no files or commits are present.
-- Remotes: original `origin` remains `https://github.com/Sreedakm/flipkart_smartphone_eda.git`; separate `deployment` remote points to `https://github.com/Sairock1432/mobiprice-ai.git`. No push has occurred yet.
+- GitHub account authorization: **verified**. Git Credential Manager lists `Sairock1432`.
+- Requested repository: [Sairock1432/mobiprice-ai](https://github.com/Sairock1432/mobiprice-ai); commit `c98263d9ffb040d9e743b21cbbaaacb0a8a56104` is on `main`.
+- Remotes: original `origin` remains `https://github.com/Sreedakm/flipkart_smartphone_eda.git`; separate `deployment` remote points to `https://github.com/Sairock1432/mobiprice-ai.git`.
+- Publication checks: `render.yaml`, the 6.8 MB model artifact, and required CSV dataset are present on GitHub. `data/mobiprice.db` returns 404; `.env`, session secret, coverage output, `node_modules`, and virtual environments were excluded. No credential/private-key patterns were found in backend/frontend/docs scans.
 - Redistribution: user reports documented permission/licensing for source code, dataset, and model that covers publication and hosting; the documents were not independently reviewed. Upstream GitHub has no published license metadata (license endpoint 404).
 - Render account/service: **not connected or created**. The dashboard still displays its login screen.
-- Cloud build/deployment/public URL: **none**. No example or fabricated URL is provided.
+- Cloud build/deployment/public URL: **not started**; no public app or health URL exists.
 - Plan: `render.yaml` requests Render `free`; no paid resource was enabled.
 - Production secret: configuration requests Render-generated `SESSION_SECRET`; no secret was created or configured in Render.
 - Health path: configured as `/api/health`, but not cloud-tested.
 - Memory: not measured. Free plan memory is listed as 512 MB; application fit is unverified.
 - Storage: SQLite would be on ephemeral storage without a persistent disk; history may be lost after restarts/redeployments.
 
-Render manual action may be required: the dashboard browser currently shows its login page. Sign in to `https://dashboard.render.com` and authorize access to `Sairock1432/mobiprice-ai` if prompted. Do not send credentials or verification codes in chat.
+Manual action required: sign in to `https://dashboard.render.com` using GitHub, authorize access to `Sairock1432/mobiprice-ai`, then create a Blueprint from the repository and review `render.yaml`. Keep the service on `free`; do not approve any paid resource. The manifest generates `SESSION_SECRET` and uses `/api/health`. Do not send credentials or verification codes in chat.
 
 ## Verified
 
