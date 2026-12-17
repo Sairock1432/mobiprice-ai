@@ -1,0 +1,1 @@
+"""MobiPrice AI FastAPI application."""

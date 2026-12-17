@@ -1,0 +1,249 @@
+{
+  "model_name": "Random Forest",
+  "model_version": "v1.0.0",
+  "features": [
+    "ram",
+    "rom",
+    "battery",
+    "display_inch",
+    "rear_camera",
+    "front_camera",
+    "brand",
+    "processor_family"
+  ],
+  "numeric_features": [
+    "ram",
+    "rom",
+    "battery",
+    "display_inch",
+    "rear_camera",
+    "front_camera"
+  ],
+  "categorical_features": [
+    "brand",
+    "processor_family"
+  ],
+  "target": "price",
+  "test_strategy": "20% grouped holdout with model_family groups",
+  "random_seed": 42,
+  "train_rows": 426,
+  "test_rows": 111,
+  "audit": {
+    "raw_records": 33600,
+    "cleaned_records": 537,
+    "removed_exact_duplicates": 32902,
+    "removed_exact_duplicates_after_price_filter": 31503,
+    "removed_specification_duplicates": 30084,
+    "removed_invalid_price": 1464,
+    "removed_invalid_specs": 1515,
+    "missing_values_before_parsing": 0,
+    "brands": 21,
+    "raw_brands": 42,
+    "specification_variants_before_invalid_filters": 537,
+    "specification_variants_pre_plausibility": 633,
+    "specification_variants_raw": 698,
+    "sequential_cleaning": {
+      "stage_1_invalid_price_records": 1464,
+      "stage_2_exact_duplicate_records": 31503,
+      "stage_3_implausible_specification_records": 96,
+      "stage_4_specification_duplicate_records": 0,
+      "final_cleaned_records": 537,
+      "brand_count_raw_exact": 42,
+      "brand_count_raw_normalized": 41,
+      "brand_count_final": 21,
+      "sequential_removed_total": 33063,
+      "legitimate_recovery": "None; repeated listings and implausible specifications are not restored."
+    },
+    "additional_records_removed_after_variant_deduplication": 30084,
+    "removed_invalid_price_pre_variant_deduplication": 1464,
+    "final_columns": 15,
+    "dataset_path": "data/flipkart_mobiles_dataset_2026.csv",
+    "data_dictionary": {
+      "brand": "Normalized smartphone brand",
+      "ram": "RAM in GB",
+      "rom": "Internal storage in GB",
+      "battery": "Battery capacity in mAh",
+      "display_inch": "Display size in inches",
+      "rear_camera": "Normalized leading rear camera MP",
+      "front_camera": "Normalized leading front camera MP",
+      "processor": "Original processor text",
+      "processor_family": "Derived processor family",
+      "model_family": "Normalized model family for grouped splitting",
+      "price": "Target market price in INR"
+    }
+  },
+  "held_out_metrics": {
+    "r2": 0.8745119637382353,
+    "mae": 4422.34168701277,
+    "rmse": 6308.597746812519,
+    "mape": 17.689330318635395,
+    "median_absolute_error": 2732.826503968252
+  },
+  "cross_validation": {
+    "mean_r2": 0.6003745749287374,
+    "std_r2": 0.3412171179490741,
+    "folds": 5
+  },
+  "conformal_interval": {
+    "target_coverage": 0.9,
+    "empirical_coverage_on_final_test": 0.9009009009009009,
+    "radius_inr": 10666.824779581555,
+    "calibration_rows": 102,
+    "calibration_method": "Absolute-error quantile on a training-only grouped calibration split"
+  },
+  "residual_std": 5815.887010874598,
+  "price_range_method": "predicted ± 1.25 × held-out residual standard deviation",
+  "excluded_features": [
+    "rating",
+    "ratings_count",
+    "reviews_count",
+    "price",
+    "model",
+    "color"
+  ],
+  "brand_options": [
+    "Acer",
+    "Ai+",
+    "Cmf",
+    "Google",
+    "Infinix",
+    "Iqoo",
+    "Lava",
+    "Lg",
+    "Motorola",
+    "Nokia",
+    "Nothing",
+    "Oneplus",
+    "Oppo",
+    "Poco",
+    "Realme",
+    "Redmi",
+    "Samsung",
+    "Siavantage",
+    "Tecno",
+    "Vivo",
+    "Xiaomi"
+  ],
+  "feature_importance": [
+    {
+      "feature": "numeric__ram",
+      "importance": 0.3314078654667088
+    },
+    {
+      "feature": "numeric__display_inch",
+      "importance": 0.1563965861952852
+    },
+    {
+      "feature": "numeric__battery",
+      "importance": 0.13662021203125407
+    },
+    {
+      "feature": "numeric__rear_camera",
+      "importance": 0.12128285284801409
+    },
+    {
+      "feature": "numeric__rom",
+      "importance": 0.09977781382450446
+    },
+    {
+      "feature": "categorical__brand_Samsung",
+      "importance": 0.07594066675300314
+    },
+    {
+      "feature": "numeric__front_camera",
+      "importance": 0.02175803179952588
+    },
+    {
+      "feature": "categorical__processor_family_Exynos",
+      "importance": 0.013038479898467306
+    },
+    {
+      "feature": "categorical__brand_Google",
+      "importance": 0.010205054067154636
+    },
+    {
+      "feature": "categorical__processor_family_Tensor",
+      "importance": 0.009238940973407541
+    },
+    {
+      "feature": "categorical__processor_family_Snapdragon",
+      "importance": 0.005926561980256922
+    },
+    {
+      "feature": "categorical__brand_Realme",
+      "importance": 0.0049108616856299485
+    },
+    {
+      "feature": "categorical__processor_family_Other",
+      "importance": 0.0025169277444863263
+    },
+    {
+      "feature": "categorical__brand_Vivo",
+      "importance": 0.002223908799018719
+    },
+    {
+      "feature": "categorical__brand_Poco",
+      "importance": 0.0017292027444880803
+    },
+    {
+      "feature": "categorical__processor_family_Dimensity",
+      "importance": 0.00153629993438215
+    },
+    {
+      "feature": "categorical__brand_Ai+",
+      "importance": 0.001472509035290807
+    },
+    {
+      "feature": "categorical__brand_Oneplus",
+      "importance": 0.0009148601410459348
+    },
+    {
+      "feature": "categorical__brand_Motorola",
+      "importance": 0.0009128422226314822
+    },
+    {
+      "feature": "categorical__brand_Iqoo",
+      "importance": 0.0007917003023056139
+    },
+    {
+      "feature": "categorical__brand_Oppo",
+      "importance": 0.0007884729487602075
+    },
+    {
+      "feature": "categorical__brand_Redmi",
+      "importance": 0.00017546834212922387
+    },
+    {
+      "feature": "categorical__brand_Nothing",
+      "importance": 0.0001733358804346623
+    },
+    {
+      "feature": "categorical__brand_Infinix",
+      "importance": 0.00012341851790511582
+    },
+    {
+      "feature": "categorical__brand_Cmf",
+      "importance": 7.102761030410429e-05
+    },
+    {
+      "feature": "categorical__processor_family_Helio",
+      "importance": 4.871589051574033e-05
+    },
+    {
+      "feature": "categorical__brand_Tecno",
+      "importance": 1.5755001502755373e-05
+    },
+    {
+      "feature": "categorical__processor_family_Mediatek",
+      "importance": 1.6273615872596253e-06
+    },
+    {
+      "feature": "categorical__brand_Acer",
+      "importance": 0.0
+    },
+    {
+      "feature": "categorical__brand_Lava",
+      "importance": 0.0
+    }
+  ]
+}

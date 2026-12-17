@@ -1,199 +1,205 @@
-# Flipkart Mobiles 2026 — EDA & Analysis Project
+# MobiPrice AI
 
-End-to-end exploratory data analysis and regression modelling on the
-Flipkart Mobiles 2026 dataset scraped from Kaggle. The project is broken
-into self-contained modules that build on each other in a clear pipeline.
+**Version:** 1.1.0
 
----
+MobiPrice AI is a production-style smartphone price-estimation application built from the Flipkart smartphone EDA repository. It combines real machine-learning inference, market analytics, SQLite prediction history, a FastAPI backend and a responsive React interface.
 
-## Project Structure
+## Features
 
-```
-├── data/
-│   └── flipkart_mobiles_2026.csv        # Raw Kaggle dataset (add manually)
-│
-├── outputs/
-│   ├── week1/
-│   │   ├── flipkart_cleaned.csv         # Produced by eda.py — input for all later modules
-│   │   └── figures/                     # 11 PNGs from EDA
-│   ├── week2_charm/
-│   │   └── figures/                     # 7 PNGs from charm_pricing.py
-│   ├── week3_ratings/
-│   │   └── figures/                     # 8 PNGs from rating_analysis.py
-│   └── week4_regression/
-│       ├── regression_results.csv       # Model comparison table
-│       └── figures/                     # 8 PNGs from spec_regression.py
-│
-├── eda.py                               # Module 1 — Load, clean, univariate & bivariate EDA
-├── charm_pricing.py                     # Module 2 — Psychological pricing patterns
-├── rating_analysis.py                   # Module 3 — Rating & review quality analysis
-├── spec_regression.py                   # Module 4 — Spec-based price regression
-├── requirements.txt
-└── README.md
-```
+- Real Random Forest price prediction in Indian rupees
+- Residual-calibrated predicted price range
+- Seven responsive application pages
+- Dark and light themes
+- Live market analytics from the cleaned dataset
+- Two-smartphone comparison
+- Model metrics and feature importance
+- SQLite prediction history isolated by a signed HttpOnly browser-session cookie
+- CSV export
+- Swagger API documentation
+- Docker deployment configuration
 
----
+## Screenshots
+
+Screenshots are available in [docs/screenshots](docs/screenshots/).
+
+## Technology Stack
+
+- Frontend: React 19, Vite, TypeScript, Tailwind CSS, Framer Motion, Recharts
+- Backend: Python, FastAPI, Pydantic, SQLAlchemy, SQLite
+- Machine learning: Pandas, NumPy, Scikit-learn, XGBoost, Joblib
+- Testing: Pytest, Vitest, Testing Library, Playwright
 
 ## Dataset
 
-**Source:** Kaggle — Flipkart Mobiles 2026  
-**File:** `data/flipkart_mobiles_2026.csv`
+The raw dataset is [data/flipkart_mobiles_dataset_2026.csv](data/flipkart_mobiles_dataset_2026.csv).
 
-| Column | Description |
-|---|---|
-| `model` | Full product listing name |
-| `brand` | Brand name |
-| `price` | Listed price in ₹ |
-| `rating` | Average customer rating (0–5) |
-| `ratings_count` | Total number of ratings |
-| `reviews_count` | Total number of written reviews |
-| `ram` | RAM in GB |
-| `rom` | Internal storage in GB |
-| `battery` | Battery capacity in mAh |
-| `display_inch` | Screen size in inches |
-| `rear_camera` | Rear camera spec string |
-| `front_camera` | Front camera spec string |
-| `processor` | Processor name string |
+- Raw records: 33,600
+- Final cleaned variants: 537
+- Brands: 21
+- Exact duplicates removed: 32,902
+- Specification duplicates removed: 30,084
+- Invalid price records removed: 1,464
+- Invalid specification records removed: 1,515
 
-The raw file is **not cleaned** — prices contain ₹ symbols and commas, camera columns are strings like `"50MP + 12MP"`, and there are duplicates. `eda.py` handles all of this.
+The cleaning and data dictionary are documented in [backend/artifacts/dataset_audit.json](backend/artifacts/dataset_audit.json).
 
----
+Rating and review fields are excluded from inference to prevent marketplace engagement leakage.
 
-## Setup
+## Windows Setup
 
-```bash
-# 1. Clone / download the project folder
-cd flipkart-eda
+Open PowerShell in the repository root.
 
-# 2. Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Add the Kaggle dataset
-mkdir -p data
-# Move flipkart_mobiles_2026.csv into data/
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+python -m pip install -r requirements.txt
 ```
 
----
+Install frontend dependencies:
 
-## Running the Modules
-
-Run them **in order** — each module reads the cleaned CSV produced by `eda.py`.
-
-### Module 1 — EDA & Cleaning
-
-```bash
-python eda.py
-# Output: outputs/week1/flipkart_cleaned.csv + 11 figures
+```powershell
+Set-Location frontend
+npm install
+Set-Location ..
 ```
 
-**What it does:**
-- Normalises column names, coerces numeric types, strips ₹/commas from price
-- Drops rows with missing price, removes (model, brand, price) duplicates
-- Flags IQR outliers, creates `price_segment` and `charm_ending` derived columns
-- Univariate EDA: price histogram (raw + log), segment bar, rating distribution, spec distributions
-- Bivariate EDA: price vs rating scatter with OLS, price by RAM boxplot, violin by segment, correlation heatmap
-- Brand-level summary: median price bar, brand map (price vs rating), SKU volume
+## Train the Model
 
----
-
-### Module 2 — Charm Pricing
-
-```bash
-python charm_pricing.py
-# Output: outputs/week2_charm/figures/ (7 PNGs)
+```powershell
+python backend\ml\train.py
 ```
 
-**What it does:**
-- Calculates the overall rate of charm-priced listings (prices ending in ×99, ×999, etc.)
-- Last-3-digit frequency bar chart and last-2-digit heatmap
-- Charm rate broken down by price segment (grouped bar + 100% stacked)
-- Charm rate by brand — diverging bar from the 50% midpoint
-- Tests whether charm pricing correlates with higher ratings (Welch t-test + KDE)
-- Tests whether charm-priced phones get more ratings (Mann-Whitney U)
-- Classifies rounding patterns: round ×000 / just-below-K (999) / (990) / ×99 / other
+Training outputs:
 
----
+- `backend/artifacts/mobiprice_model.joblib`
+- `backend/artifacts/model_metadata.json`
+- `backend/artifacts/feature_schema.json`
+- `backend/artifacts/model_comparison.csv`
+- `backend/artifacts/residuals.csv`
+- `backend/artifacts/mobiprice_cleaned.csv`
+- `backend/artifacts/dataset_audit.json`
 
-### Module 3 — Rating Analysis
+## Run the Application
 
-```bash
-python rating_analysis.py
-# Output: outputs/week3_ratings/figures/ (8 PNGs)
+Start the backend:
+
+```powershell
+Set-Location backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-**What it does:**
-- Deep-dive on rating distribution: skew, kurtosis, percentile lines, band breakdown
-- Classifies listings into engagement tiers by `ratings_count` (Niche → Viral)
-- Rating vs price: mean per segment with Kruskal-Wallis significance test + violin + hexbin
-- Rating by brand: mean ± SD, best and worst rated brands
-- Rating vs specs: Pearson r for RAM, storage, battery, display + scatter grid
-- Review-to-rating ratio as an engagement quality signal
-- Top-10 and bottom-10 rated phones (filtered to ≥30 ratings) as a lollipop chart
+Start the frontend in another PowerShell window:
 
----
-
-### Module 4 — Spec Regression
-
-```bash
-python spec_regression.py
-# Output: outputs/week4_regression/ (8 PNGs + regression_results.csv)
+```powershell
+Set-Location frontend
+npm run dev -- --host 127.0.0.1
 ```
 
-**What it does:**
-- Feature engineering: `ram_x_rom`, `total_mp`, `battery_per_inch` interaction terms
-- Feature–price correlation bar chart and scatter grid
-- 80/20 train–test split with 5-fold cross-validation throughout
-- **OLS regression** on log-transformed price — coefficients, R², RMSE, MAPE
-- **Ridge (α=10)** and **Lasso (α=100)** regularised variants
-- **Random Forest** (300 trees) — typically the best performer
-- Model comparison table saved to `regression_results.csv`
-- Gini and permutation feature importances for Random Forest
-- Residual analysis: distribution, Q-Q plot, Shapiro-Wilk normality test
+Open `http://127.0.0.1:5173`. API documentation is at `http://127.0.0.1:8000/docs`.
 
-**Typical results (indicative — will vary by dataset size):**
+## Docker
 
-| Model | R² | RMSE |
-|---|---|---|
-| OLS | ~0.55 | ~₹12,000 |
-| Ridge | ~0.55 | ~₹12,000 |
-| Lasso | ~0.54 | ~₹12,200 |
-| Random Forest | ~0.75 | ~₹8,000 |
+```powershell
+docker compose up -d --build
+```
 
-The gap between OLS and RF shows that spec–price relationships are non-linear (e.g. premium brands extract price far above what RAM/storage alone would predict).
+Open `http://localhost:8080`. The backend is available at `http://localhost:8001` because host port 8000 is occupied.
 
----
+Detailed setup instructions are in [DOCKER_SETUP_GUIDE.md](DOCKER_SETUP_GUIDE.md). Cloud deployment instructions and the current deployment status are in [CLOUD_DEPLOYMENT_GUIDE.md](CLOUD_DEPLOYMENT_GUIDE.md) and [DEPLOYMENT_REPORT.md](DEPLOYMENT_REPORT.md).
 
-## Key Findings (summary)
+**Public deployment:** No public HTTPS deployment is available. GitHub authentication is verified through Git Credential Manager for `Sairock1432`; the target repository `Sairock1432/mobiprice-ai` exists and is empty. The Render dashboard is not authenticated, so no cloud service has been created. The upstream repository has no published license metadata. The user reports written permission/licensing for code, dataset, and model; the documents were not independently reviewed.
 
-- **Price distribution** is heavily right-skewed; Budget and Entry-Mid dominate by volume.
-- **Charm pricing** is widespread across all segments. Budget phones charm-price at a higher rate than Premium.
-- **Ratings** cluster tightly between 4.0 and 4.5 — typical of Flipkart's rating inflation. Almost no listing rates below 3.5.
-- **RAM** is the strongest spec predictor of price (r ≈ 0.55–0.65 depending on dataset), followed by storage.
-- **Battery and display size** have weak positive correlation with price.
-- **Random Forest** explains ~75% of price variance from specs alone; the remaining ~25% is brand premium, launch recency, and features not captured in the spec columns.
+## API Endpoints
 
-The results are presented on a dashboard: https://flipkartsmartphoneeda-5nteqcvn8ucpswoarrhehs.streamlit.app/
----
+- `GET /api/health`
+- `GET /api/dataset/summary`
+- `GET /api/features`
+- `GET /api/brands`
+- `POST /api/predict`
+- `POST /api/compare`
+- `GET /api/analytics`
+- `GET /api/models/metrics`
+- `GET /api/models/feature-importance`
+- `GET /api/models/residuals`
+- `GET /api/predictions/history`
+- `GET /api/predictions/history/{id}`
+- `DELETE /api/predictions/history/{id}`
+- `DELETE /api/predictions/history`
+- `GET /api/predictions/export`
 
-## Possible Extensions
+## Tests
 
-| Module | Idea |
-|---|---|
-| `brand_deep_dive.py` | Per-brand spec positioning maps, value-for-money index |
-| `processor_analysis.py` | Cluster processors by price tier (Dimensity / Snapdragon / Exynos) |
-| `ml_features.py` | Full feature engineering pipeline for a price prediction API |
-| `dashboard.py` | Streamlit dashboard wrapping all four analyses |
-| `nlp_reviews.py` | Sentiment analysis on review text if review text data is available |
+```powershell
+python -m pytest backend\tests -q
+Set-Location frontend
+npm test
+npm run build
+.\node_modules\.bin\playwright.cmd test --reporter=line
+Set-Location ..
+```
 
----
+## Docker
 
-## Notes
+```powershell
+docker compose up -d --build
+```
 
-- All modules are standalone scripts (no shared state between runs beyond the cleaned CSV).
-- Figures are saved at 150 DPI to `figures/` subdirectories; existing files are overwritten on re-run.
-- The `rear_camera` and `front_camera` columns contain messy strings like `"50MP + 12MP"`. `eda.py` extracts only the leading numeric value (first MP figure). `spec_regression.py` derives `total_mp` from these parsed values.
-- Duplicate listings (same model, brand, price) are dropped in `eda.py`. Listings where only colour or RAM variant differs but price is identical are treated as duplicates.
+The Docker frontend calls the API through same-origin `/api` routes. SQLite uses the existing `data` directory as a persistent host bind mount. Prediction history is scoped by a server-signed HttpOnly browser cookie; this does not provide named user accounts.
+
+## Model Evaluation
+
+The final selected model is Random Forest.
+
+| Metric | Result |
+|---|---:|
+| R² | 0.8751 |
+| MAE | ₹4,384.77 |
+| RMSE | ₹6,292.60 |
+| MAPE | 17.57% |
+| Median absolute error | ₹2,675.04 |
+| Five-fold grouped CV R² | 0.6003 ± 0.3409 |
+
+The holdout split is 20% by normalized model-family group. This prevents closely related smartphone variants from leaking across the train/test boundary.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[React Frontend] --> B[FastAPI REST API]
+    B --> C[Joblib ML Pipeline]
+    B --> D[SQLite Prediction History]
+    B --> E[Pandas Analytics Data]
+```
+
+```mermaid
+flowchart TD
+    A[Raw CSV] --> B[Audit and Normalize]
+    B --> C[Specification Dedupe]
+    C --> D[Leakage-safe Group Split]
+    D --> E[Preprocessing Pipeline]
+    E --> F[Model Comparison]
+    F --> G[Random Forest Artifact]
+```
+
+## Known Limitations
+
+- Small cleaned-model sample size may reduce generalization.
+- Processor text is grouped into broad families.
+- Launch timing, promotions and regional demand are not modeled.
+- Price ranges are residual-calibrated estimates, not statistical guarantees.
+- The original dataset source/license could not be reconstructed beyond repository and Kaggle references. Redistribution permission for the dataset, model, and upstream-derived code has not been independently verified.
+ - Phase 2 grouped CV differs from held-out R²; both metrics are reported rather than conflated.
+ - Docker configuration parses, but container build/runtime verification remains blocked until Docker Engine is ready.
+ - CatBoost was evaluated but Random Forest remained selected because of better held-out error.
+ - All seven frontend pages use React.lazy route modules; frontend statement coverage remains below the aspirational 80% target.
+
+## Legacy EDA
+
+The original scripts remain available:
+
+- `eda.py`
+- `charm_pricing.py`
+- `rating_analysis.py`
+- `spec_regression.py`
+- `dashboard.py`

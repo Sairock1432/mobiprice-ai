@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mobiprice-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/data/mobiprice.db
+      - key: SESSION_SECRET
+        generateValue: true
